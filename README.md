@@ -91,6 +91,87 @@ python -m unittest discover -s tests -v
 - Insertion Loss (dB)
 - Transmission Gain (dB)
 
+
+## Working Principle
+
+The RF Microwave Network Analyzer works by analyzing
+the frequency-dependent behavior of two-port microwave
+networks using scattering parameters (S-parameters).
+
+ 1. Input Data Collection
+The system accepts frequency measurements along with
+S11 and S21 values in decibels (dB) through an input file.
+
+- Frequency (MHz)
+- S11 – Input reflection coefficient
+- S21 – Forward transmission coefficient
+
+ 2. Data Processing
+The input data is read from the sample input file.
+The program validates the measurements and passes
+the values to the RF analysis algorithm.
+
+ 3. Reflection Coefficient Calculation
+The S11 value is converted from decibels into
+linear reflection coefficient magnitude.
+
+Formula:
+
+|Γ| = 10^(S11/20)
+
+ 4. Return Loss Calculation
+Return loss indicates how much signal is reflected
+back due to impedance mismatch.
+
+Formula:
+
+Return Loss (dB) = -S11 (dB)
+
+ 5. VSWR Calculation
+Voltage Standing Wave Ratio (VSWR) indicates the
+impedance matching condition of the microwave network.
+
+Formula:
+
+VSWR = (1 + |Γ|) / (1 - |Γ|)
+
+ 6. Insertion Loss Calculation
+Insertion loss represents the reduction in signal
+power during transmission through the network.
+
+For the assumed matched two-port measurement:
+
+Insertion Loss (dB) = -S21 (dB)
+
+ 7. Transmission Gain Calculation
+The forward transmission level is represented by S21.
+
+Transmission Gain (dB) = S21 (dB)
+
+ 8. Output Generation
+The calculated parameters are displayed in the
+terminal in tabular format.
+
+The system also stores the analysis results in a
+CSV file inside the results folder.
+
+ 9. Overall Working Process
+
+1. Read frequency, S11 and S21 input values.
+2. Validate the measurement data.
+3. Convert S11 into linear reflection coefficient.
+4. Calculate return loss and VSWR.
+5. Calculate insertion loss and transmission level.
+6. Display the calculated RF parameters.
+7. Export the results into a CSV file.
+
+ 10. Final Result
+The analyzer provides a simple numerical evaluation
+of RF microwave network performance at different
+frequencies, helping users understand reflection,
+transmission and impedance matching characteristics.
+
+
 ## Applications
 1. RF communication system analysis
 2. Microwave network performance evaluation

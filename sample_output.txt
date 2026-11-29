@@ -1,0 +1,12 @@
+
+RF MICROWAVE NETWORK ANALYSIS
+
+Freq(MHz)   S11(dB)     S21(dB)     Return Loss   VSWR       Insertion Loss  Gain(dB)
+
+1000.00     -20.00      -1.00       20.00         1.222      1.00            -1.00
+1500.00     -15.00      -2.00       15.00         1.433      2.00            -2.00
+2000.00     -10.00      -3.00       10.00         1.925      3.00            -3.00
+2500.00     -18.00      -4.00       18.00         1.286      4.00            -4.00
+3000.00     -25.00      -5.00       25.00         1.121      5.00            -5.00
+
+Analysis completed successfully.
